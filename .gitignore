@@ -1,1 +1,6 @@
-* text=auto eol=lf
+# Claves privadas y estado local: nunca al repositorio
+certs/*.key
+certs/*.csr
+certs/*.srl
+config.local.php
+.env

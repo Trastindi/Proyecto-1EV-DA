@@ -1,4 +1,0 @@
-FROM php:8.2-apache
-RUN docker-php-ext-install mysqli && a2enmod headers
-COPY apache.conf /etc/apache2/conf-enabled/custom.conf
-COPY app/ /var/www/html/

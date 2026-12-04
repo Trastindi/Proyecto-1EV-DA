@@ -1,0 +1,10 @@
+<?php
+// Copiar como config.local.php junto a index.php en el IIS (nodo 3).
+// El IIS no ve la red interna de Docker: entra por el puerto publicado en el host.
+return [
+    'host' => '10.19.8.129',
+    'user' => 'DAW26MER',
+    'pass' => 'ChangeMe_DAW26MER',
+    'name' => 'crud_daw26mer',
+    'node' => 'NODO3-Windows-IIS',
+];
