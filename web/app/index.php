@@ -3,7 +3,9 @@ $cfg = require __DIR__ . '/config.php';
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 try {
-    $db = new mysqli($cfg['host'], $cfg['user'], $cfg['pass'], $cfg['name']);
+    $db = mysqli_init();
+    $db->options(MYSQLI_OPT_CONNECT_TIMEOUT, 3); // fallar rapido si la BD no responde
+    $db->real_connect($cfg['host'], $cfg['user'], $cfg['pass'], $cfg['name']);
     $db->set_charset('utf8mb4');
 } catch (mysqli_sql_exception $e) {
     http_response_code(503);
