@@ -1,5 +1,10 @@
 <?php
 $cfg = require __DIR__ . '/config.php';
+// Solo se atiende lo que llega a traves del balanceador (cabecera X-LB-Token)
+if ($cfg['lb_token'] !== '' && !hash_equals($cfg['lb_token'], $_SERVER['HTTP_X_LB_TOKEN'] ?? '')) {
+    http_response_code(403);
+    exit('Acceso directo no permitido.');
+}
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 try {

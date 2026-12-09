@@ -7,6 +7,7 @@ $cfg = [
     'pass' => getenv('DB_PASS') ?: '',
     'name' => getenv('DB_NAME') ?: 'crud_daw26mer',
     'node' => getenv('NODE_NAME') ?: gethostname(),
+    'lb_token' => getenv('LB_TOKEN') ?: '',
 ];
 if (file_exists(__DIR__ . '/config.local.php')) {
     $cfg = array_merge($cfg, require __DIR__ . '/config.local.php');

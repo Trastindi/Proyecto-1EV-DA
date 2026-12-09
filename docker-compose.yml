@@ -19,6 +19,7 @@ services:
       DB_PASS: ChangeMe_DAW26MER
       DB_NAME: crud_daw26mer
       NODE_NAME: NODO2-Linux-Apache
+      LB_TOKEN: df6e85f853097734d9687ad1
     networks:
       lan: { ipv4_address: 10.19.8.11 }
 
