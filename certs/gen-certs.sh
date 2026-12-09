@@ -1,6 +1,7 @@
 #!/bin/bash
 # Genera la CA interna y el certificado del balanceador (ejecutar desde Git Bash o WSL).
 set -e
+export MSYS_NO_PATHCONV=1  # Git Bash en Windows: no convertir "/C=ES/..." en una ruta
 cd "$(dirname "$0")"
 openssl genrsa -out ca.key 4096
 openssl req -x509 -new -key ca.key -sha256 -days 365 -out ca.crt -subj "/C=ES/O=DAW26MER/CN=CA-DAW26MER"
