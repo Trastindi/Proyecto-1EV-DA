@@ -7,4 +7,5 @@ return [
     'pass' => 'ChangeMe_DAW26MER',
     'name' => 'crud_daw26mer',
     'node' => 'NODO3-Windows-IIS',
+    'lb_token' => 'df6e85f853097734d9687ad1',
 ];
